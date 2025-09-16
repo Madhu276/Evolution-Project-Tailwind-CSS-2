@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Mode Toggle Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Enable dark mode class strategy
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-textcolor-light dark:text-textcolor-dark min-h-screen flex flex-col items-center justify-center transition-colors duration-300">
+
+  <!-- Toggle Switch -->
+  <label for="theme-toggle" class="flex items-center cursor-pointer mb-8">
+    <div class="relative">
+      <input type="checkbox" id="theme-toggle" class="sr-only" />
+      <div class="block w-14 h-8 bg-gray-300 dark:bg-gray-600 rounded-full transition-colors"></div>
+      <div class="dot absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition transform"></div>
+    </div>
+    <div class="ml-3 text-sm font-medium">Toggle Dark Mode</div>
+  </label>
+
+  <!-- Page Content -->
+  <main class="max-w-xl text-center space-y-4">
+    <h1 class="text-3xl font-bold text-primary-light dark:text-primary-dark">
+      Dark Mode Toggle Page
+    </h1>
+    <p class="text-lg">
+      This page supports both <span class="font-semibold">light</span> and 
+      <span class="font-semibold">dark</span> themes using Tailwind CSS.
+    </p>
+    <button class="px-6 py-3 rounded-lg font-semibold bg-primary-light text-white dark:bg-primary-dark dark:text-black transition">
+      Example Button
+    </button>
+  </main>
+
+  <script>
+    // Toggle dark mode when checkbox changes
+    const toggle = document.getElementById("theme-toggle");
+    const htmlEl = document.documentElement;
+
+    toggle.addEventListener("change", () => {
+      if (toggle.checked) {
+        htmlEl.classList.add("dark");
+      } else {
+        htmlEl.classList.remove("dark");
+      }
+    });
+  </script>
+</body>
+</html>
